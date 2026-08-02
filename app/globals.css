@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens
+   Concept: a garment price-tag. Thrift stock is graded, sized,
+   priced and tagged — the UI borrows that vocabulary: string-tag
+   corner notches on cards, a punched "hole" as the brand mark,
+   grade badges (A/B/C) styled like fabric-care labels.
+   Palette: indigo denim + chalk + mustard stitch accent.
+   ============================================================ */
+:root {
+  --ink: #1c2333;          /* denim-black, primary text */
+  --denim: #2c3a63;        /* deep indigo — primary */
+  --denim-2: #3d4f82;
+  --chalk: #f7f5f0;        /* warm off-white background */
+  --paper: #ffffff;
+  --mustard: #d9a441;      /* stitch-thread accent */
+  --mustard-ink: #7a5a17;
+  --thread-green: #4f7a5c; /* success / available */
+  --thread-rust: #b5533c;  /* danger / sold-out */
+  --line: #e4e0d6;
+
+  --background: var(--chalk);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-denim: var(--denim);
+  --color-denim-2: var(--denim-2);
+  --color-chalk: var(--chalk);
+  --color-mustard: var(--mustard);
+  --color-thread-green: var(--thread-green);
+  --color-thread-rust: var(--thread-rust);
+  --color-line: var(--line);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Tag-notch card: a small punched circle top-left, like a swing tag hole */
+.tag-card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.tag-card::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -1px;
+  width: 8px;
+  height: 8px;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1.5px solid currentColor;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  background: white;
+}
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--denim);
+}
+
+::selection {
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
